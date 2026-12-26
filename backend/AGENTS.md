@@ -184,6 +184,34 @@ Use Conventional Commits: `feat` para funcionalidades, `fix` para correções,
 `chore` para manutenção, `perf` para desempenho, `build` para configuração
 de build e `ci` para integração contínua.
 
+## Fluxo de trabalho obrigatório
+
+O desenvolvimento deve ser incremental, com entregas pequenas e frequentes,
+facilitando o code review e o entendimento das decisões técnicas pelo desenvolvedor.
+
+Todo agente deve seguir rigorosamente este processo:
+
+1. Planejar uma pequena alteração.
+2. Implementar poucos arquivos por vez.
+3. Explicar as decisões técnicas e suas justificativas.
+4. Realizar as verificações disponíveis.
+5. Aguardar o code review e a aprovação do desenvolvedor antes de avançar.
+
+### Regras de execução
+
+- Priorizar alterações pequenas, coesas e independentes.
+- Informar previamente quais arquivos serão criados ou alterados.
+- Dividir etapas grandes em subetapas menores.
+- Evitar implementar múltiplas funcionalidades simultaneamente.
+- Explicar a responsabilidade de cada arquivo criado ou alterado.
+- Apresentar os resultados das verificações realizadas.
+- Respeitar o tempo de revisão do desenvolvedor.
+- Não avançar automaticamente para a próxima etapa ou subetapa.
+- Não realizar commits sem autorização explícita.
+
+A aprovação do desenvolvedor após o code review é obrigatória para iniciar
+a próxima entrega.
+
 ## Instruções para agentes de IA
 
 Antes de implementar:
