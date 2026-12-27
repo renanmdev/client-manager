@@ -1,3 +1,7 @@
+import {
+  serializerCompiler,
+  validatorCompiler,
+} from "@fastify/type-provider-zod";
 import { fastify, LogController, type FastifyInstance } from "fastify";
 import { getDatabaseUrl } from "./config/database.ts";
 import { createPrismaClient } from "./shared/database/prisma-client.ts";
@@ -24,6 +28,8 @@ export function buildApp(
     logController: new LogController({ disableRequestLogging: true }),
   });
 
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
   app.addHook("onClose", async () => dependencies.close());
 
   return app;
