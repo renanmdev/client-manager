@@ -7,9 +7,7 @@
     "types": ["node"],
     "verbatimModuleSyntax": true,
     "strict": true,
-    "noEmitOnError": true,
-    "rootDir": "src",
-    "outDir": "dist"
+    "noEmit": true
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "tests/**/*.ts", "prisma.config.ts"]
 }

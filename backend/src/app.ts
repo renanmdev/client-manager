@@ -1,3 +1,4 @@
+import { fastify, LogController, type FastifyInstance } from "fastify";
 import { getDatabaseUrl } from "./config/database.ts";
 import { createPrismaClient } from "./shared/database/prisma-client.ts";
 
@@ -13,4 +14,17 @@ export function createAppDependencies(): AppDependencies {
     prisma,
     close: () => prisma.$disconnect(),
   };
+}
+
+export function buildApp(
+  dependencies: AppDependencies = createAppDependencies(),
+): FastifyInstance {
+  const app = fastify({
+    logger: true,
+    logController: new LogController({ disableRequestLogging: true }),
+  });
+
+  app.addHook("onClose", async () => dependencies.close());
+
+  return app;
 }

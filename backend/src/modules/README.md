@@ -12,10 +12,13 @@ medida que implementar cada camada. Para o módulo `clients`, por exemplo:
 
 ## Composição das dependências
 
-O ponto de composição é [`src/app.ts`](../app.ts). Execute
-`const dependencies = createAppDependencies()` uma vez por instância da
-aplicação e reutilize `dependencies.prisma` nos repositórios. Ao encerrar
-a aplicação, execute `await dependencies.close()`.
+O ponto de composição é [`src/app.ts`](../app.ts). `buildApp()` cria a
+instância Fastify e suas dependências. Reutilize `dependencies.prisma` nos
+repositórios. Ao encerrar a aplicação, execute `await app.close()`. O hook
+`onClose` fecha as dependências, inclusive quando fornecidas a `buildApp()`.
+
+Somente [`src/server.ts`](../server.ts) inicia a escuta HTTP. Nos testes,
+use `app.inject()` para enviar requisições sem abrir uma porta.
 
 Ao adicionar um fluxo, monte o repositório, o caso de uso e o controller
 nessa ordem. Passe a cada construtor apenas a dependência que ele usa.

@@ -1,3 +1,5 @@
+import { getPort } from "./port.ts";
+
 function requireEnv(name: string): string {
   const value = process.env[name];
   if (!value) {
@@ -7,11 +9,7 @@ function requireEnv(name: string): string {
 }
 
 export function getDatabaseUrl(): string {
-  const port = process.env.POSTGRES_PORT || "5432";
-  if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {
-    throw new Error("POSTGRES_PORT must be an integer between 1 and 65535.");
-  }
-
+  const port = getPort("POSTGRES_PORT");
   const user = encodeURIComponent(requireEnv("POSTGRES_USER"));
   const password = encodeURIComponent(requireEnv("POSTGRES_PASSWORD"));
   const database = encodeURIComponent(requireEnv("POSTGRES_DB"));
